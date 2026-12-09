@@ -1,0 +1,94 @@
+/* Portfolio assistant. Uses the page palette variables, so it follows data-palette. */
+.rc-launch {
+  position: fixed; right: clamp(14px, 2.4vw, 28px); bottom: clamp(14px, 2.4vw, 28px); z-index: 60;
+  display: inline-flex; align-items: center; gap: 8px;
+  font: 500 0.95rem/1 var(--sans); color: var(--page); background: var(--ink);
+  border: 0; border-radius: 999px; padding: 12px 18px 12px 14px; cursor: pointer;
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--page) 28%, transparent), 0 10px 28px -10px color-mix(in srgb, var(--ink) 70%, transparent);
+  transition: background .2s, transform .2s;
+}
+.rc-launch:hover { background: var(--mark); color: #fff; }
+.rc-launch.rc-open { transform: translateY(2px); }
+.rc-launch svg { flex: none; }
+
+.rc-teaser {
+  position: fixed; right: clamp(14px, 2.4vw, 28px); bottom: calc(clamp(14px, 2.4vw, 28px) + 58px); z-index: 60;
+  display: flex; align-items: start; gap: 4px; max-width: 270px;
+  background: var(--sheet); border: 1px solid var(--rule); border-radius: 12px 12px 4px 12px;
+  box-shadow: 0 14px 34px -18px color-mix(in srgb, var(--ink) 55%, transparent);
+  animation: rc-pop .35s ease;
+}
+.rc-teaser[hidden] { display: none; }
+.rc-teaser-open { font: 0.92rem/1.45 var(--sans); color: var(--ink); background: none; border: 0; text-align: left; padding: 12px 0 12px 14px; cursor: pointer; }
+.rc-teaser-x { font: 1.1rem/1 var(--sans); color: var(--ink-soft); background: none; border: 0; padding: 10px 10px 6px; cursor: pointer; }
+
+.rc-panel {
+  position: fixed; right: clamp(14px, 2.4vw, 28px); bottom: calc(clamp(14px, 2.4vw, 28px) + 58px); z-index: 61;
+  width: min(390px, calc(100vw - 28px)); height: min(600px, calc(100dvh - 120px));
+  display: flex; flex-direction: column;
+  background: var(--sheet); color: var(--ink); font-family: var(--sans);
+  border: 1px solid var(--rule); border-radius: 14px; overflow: hidden;
+  box-shadow: 0 30px 60px -28px color-mix(in srgb, var(--ink) 60%, transparent), 0 2px 0 var(--rule);
+  animation: rc-pop .25s ease;
+}
+.rc-panel[hidden] { display: none; }
+@keyframes rc-pop { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+.rc-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 14px 12px 18px; border-bottom: 1px solid var(--rule); }
+.rc-title { margin: 0; font-family: var(--serif); font-size: 1.2rem; line-height: 1.2; }
+.rc-sub { margin: 2px 0 0; font-size: 0.8rem; color: var(--ink-soft); }
+.rc-tools { display: flex; gap: 2px; }
+.rc-tools button { display: grid; place-items: center; width: 34px; height: 34px; border: 0; border-radius: 8px; background: none; color: var(--ink-soft); cursor: pointer; }
+.rc-tools button:hover { background: var(--page); color: var(--ink); }
+
+.rc-log { flex: 1; overflow-y: auto; padding: 16px 14px 8px; display: flex; flex-direction: column; gap: 10px; overscroll-behavior: contain; scroll-behavior: smooth; }
+.rc-msg { display: flex; flex-direction: column; gap: 8px; max-width: 92%; }
+.rc-msg.rc-in { animation: rc-pop .25s ease; }
+.rc-bot { align-self: flex-start; }
+.rc-user { align-self: flex-end; align-items: flex-end; }
+.rc-bubble { font-size: 0.93rem; line-height: 1.5; padding: 10px 13px; border-radius: 14px; overflow-wrap: anywhere; }
+.rc-bot .rc-bubble { background: var(--page); border: 1px solid var(--rule); border-top-left-radius: 4px; }
+.rc-user .rc-bubble { background: var(--ink); color: var(--page); border-top-right-radius: 4px; }
+.rc-bubble p { margin: 0 0 0.55em; }
+.rc-bubble p:last-child { margin-bottom: 0; }
+.rc-bubble ul { margin: 0.2em 0 0.55em; padding-left: 1.1em; }
+.rc-bubble ul:last-child { margin-bottom: 0; }
+.rc-bubble li { margin-bottom: 4px; }
+.rc-bubble li::marker { color: var(--mark); }
+.rc-bubble strong { font-weight: 600; }
+.rc-bubble a { color: var(--ink); text-decoration-color: var(--mark); }
+.rc-bubble a:hover { color: var(--mark); }
+
+.rc-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.rc-chip { font: 500 0.84rem/1.2 var(--sans); color: var(--ink); background: var(--sheet); border: 1px solid var(--rule); border-radius: 999px; padding: 7px 12px; cursor: pointer; transition: border-color .15s, background .15s; }
+.rc-chip:hover { border-color: var(--mark); }
+.rc-chip.rc-primary { background: var(--wash); border-color: transparent; }
+.rc-chip.rc-primary:hover { background: var(--mark); color: #fff; }
+
+.rc-typing .rc-bubble { display: flex; gap: 4px; padding: 13px 14px; }
+.rc-typing i { width: 6px; height: 6px; border-radius: 50%; background: var(--ink-soft); opacity: .4; animation: rc-dot 1s infinite; }
+.rc-typing i:nth-child(2) { animation-delay: .15s; }
+.rc-typing i:nth-child(3) { animation-delay: .3s; }
+@keyframes rc-dot { 40% { opacity: 1; transform: translateY(-2px); } }
+
+.rc-form { display: flex; gap: 8px; padding: 10px 12px 6px; border-top: 1px solid var(--rule); }
+.rc-form input { flex: 1; min-width: 0; font: 0.95rem var(--sans); color: var(--ink); background: var(--page); border: 1px solid var(--rule); border-radius: 999px; padding: 10px 14px; }
+.rc-form input:focus { outline: none; border-color: var(--mark); }
+.rc-form button { flex: none; display: grid; place-items: center; width: 40px; height: 40px; border: 0; border-radius: 50%; background: var(--ink); color: var(--page); cursor: pointer; }
+.rc-form button:hover { background: var(--mark); color: #fff; }
+.rc-foot { margin: 0; padding: 2px 16px 10px; font-size: 0.76rem; color: var(--ink-soft); }
+.rc-link { font: inherit; color: var(--ink); background: none; border: 0; padding: 0; text-decoration: underline; text-decoration-color: var(--mark); text-underline-offset: 0.2em; cursor: pointer; }
+
+@media (max-width: 639px) {
+  .rc-launch span { display: none; }
+  .rc-launch { padding: 14px; }
+  .rc-panel { right: 8px; left: 8px; bottom: 8px; top: 72px; width: auto; height: auto; }
+  .rc-panel:not([hidden]) ~ .rc-launch { display: none; }
+  .rc-form input { font-size: 16px; } /* stops iOS zooming in */
+  html.rc-locked body { overflow: hidden; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rc-panel, .rc-teaser, .rc-msg.rc-in { animation: none; }
+  .rc-log { scroll-behavior: auto; }
+}
+@media print { .rc-launch, .rc-panel, .rc-teaser { display: none !important; } }
